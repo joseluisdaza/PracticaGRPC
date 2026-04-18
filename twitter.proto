@@ -1,0 +1,123 @@
+syntax = "proto3";
+
+package twitter;
+
+// Mensaje que representa un tweet
+message Tweet {
+  int32 id = 1;
+  string username = 2;
+  string content = 3;
+  string created_at = 4;
+  int32 likes = 5;
+  int32 retweets = 6;
+}
+
+// Request para crear un tweet
+message CreateTweetRequest {
+  string username = 1;
+  string content = 2;
+}
+
+// Response para crear un tweet
+message CreateTweetResponse {
+  Tweet tweet = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+// Request para obtener un tweet por ID
+message GetTweetRequest {
+  int32 id = 1;
+}
+
+// Response para obtener un tweet
+message GetTweetResponse {
+  Tweet tweet = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+// Request para obtener todos los tweets
+message GetAllTweetsRequest {
+  int32 limit = 1;  // Número máximo de tweets a obtener (0 = todos)
+}
+
+// Response para obtener todos los tweets
+message GetAllTweetsResponse {
+  repeated Tweet tweets = 1;
+  int32 count = 2;
+}
+
+// Request para actualizar un tweet
+message UpdateTweetRequest {
+  int32 id = 1;
+  string content = 2;
+}
+
+// Response para actualizar un tweet
+message UpdateTweetResponse {
+  Tweet tweet = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+// Request para eliminar un tweet
+message DeleteTweetRequest {
+  int32 id = 1;
+}
+
+// Response para eliminar un tweet
+message DeleteTweetResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// Request para dar like a un tweet
+message LikeTweetRequest {
+  int32 id = 1;
+}
+
+// Response para dar like a un tweet
+message LikeTweetResponse {
+  Tweet tweet = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+// Request para retweet
+message RetweetRequest {
+  int32 id = 1;
+}
+
+// Response para retweet
+message RetweetResponse {
+  Tweet tweet = 1;
+  bool success = 2;
+  string message = 3;
+}
+
+// Request para obtener tweets por usuario
+message GetTweetsByUserRequest {
+  string username = 1;
+}
+
+// Response para obtener tweets por usuario
+message GetTweetsByUserResponse {
+  repeated Tweet tweets = 1;
+  int32 count = 2;
+}
+
+// Servicio de Twitter
+service TwitterService {
+  // CRUD Operations
+  rpc CreateTweet(CreateTweetRequest) returns (CreateTweetResponse);
+  rpc GetTweet(GetTweetRequest) returns (GetTweetResponse);
+  rpc GetAllTweets(GetAllTweetsRequest) returns (GetAllTweetsResponse);
+  rpc UpdateTweet(UpdateTweetRequest) returns (UpdateTweetResponse);
+  rpc DeleteTweet(DeleteTweetRequest) returns (DeleteTweetResponse);
+  
+  // Operaciones adicionales
+  rpc LikeTweet(LikeTweetRequest) returns (LikeTweetResponse);
+  rpc Retweet(RetweetRequest) returns (RetweetResponse);
+  rpc GetTweetsByUser(GetTweetsByUserRequest) returns (GetTweetsByUserResponse);
+}

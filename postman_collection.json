@@ -1,0 +1,233 @@
+{
+  "info": {
+    "name": "Twitter gRPC Service",
+    "description": "Colección de pruebas para el servicio Twitter con gRPC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Tweet",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"jose_dev\",\n  \"content\": \"Mi primer tweet con gRPC desde Postman!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "grpc://localhost:50051/twitter.TwitterService/CreateTweet",
+          "protocol": "grpc",
+          "host": [
+            "localhost"
+          ],
+          "port": "50051",
+          "path": [
+            "twitter.TwitterService",
+            "CreateTweet"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Tweet",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "grpc://localhost:50051/twitter.TwitterService/GetTweet",
+          "protocol": "grpc",
+          "host": [
+            "localhost"
+          ],
+          "port": "50051",
+          "path": [
+            "twitter.TwitterService",
+            "GetTweet"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Tweets",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"limit\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "grpc://localhost:50051/twitter.TwitterService/GetAllTweets",
+          "protocol": "grpc",
+          "host": [
+            "localhost"
+          ],
+          "port": "50051",
+          "path": [
+            "twitter.TwitterService",
+            "GetAllTweets"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Tweet",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1,\n  \"content\": \"Tweet actualizado desde Postman!\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "grpc://localhost:50051/twitter.TwitterService/UpdateTweet",
+          "protocol": "grpc",
+          "host": [
+            "localhost"
+          ],
+          "port": "50051",
+          "path": [
+            "twitter.TwitterService",
+            "UpdateTweet"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Tweet",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "grpc://localhost:50051/twitter.TwitterService/DeleteTweet",
+          "protocol": "grpc",
+          "host": [
+            "localhost"
+          ],
+          "port": "50051",
+          "path": [
+            "twitter.TwitterService",
+            "DeleteTweet"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Like Tweet",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "grpc://localhost:50051/twitter.TwitterService/LikeTweet",
+          "protocol": "grpc",
+          "host": [
+            "localhost"
+          ],
+          "port": "50051",
+          "path": [
+            "twitter.TwitterService",
+            "LikeTweet"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Retweet",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": 1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "grpc://localhost:50051/twitter.TwitterService/Retweet",
+          "protocol": "grpc",
+          "host": [
+            "localhost"
+          ],
+          "port": "50051",
+          "path": [
+            "twitter.TwitterService",
+            "Retweet"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Tweets By User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"jose_dev\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "grpc://localhost:50051/twitter.TwitterService/GetTweetsByUser",
+          "protocol": "grpc",
+          "host": [
+            "localhost"
+          ],
+          "port": "50051",
+          "path": [
+            "twitter.TwitterService",
+            "GetTweetsByUser"
+          ]
+        }
+      }
+    }
+  ]
+}
